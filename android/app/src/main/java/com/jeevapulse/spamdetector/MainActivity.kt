@@ -214,6 +214,7 @@ class MainActivity : Activity() {
         return candidate
     }
 
+    @Suppress("DEPRECATION")
     override fun onBackPressed() {
         val browser = webView
         if (browser?.canGoBack() == true) {

@@ -45,20 +45,41 @@
   </main>
   <script>
     document.querySelectorAll(".reveal").forEach((el, i) => setTimeout(() => el.classList.add("visible"), i * 150));
-    fetch("/api/model-status").then(response => response.json()).then(data => {
+    const selectedModelName = document.getElementById("selectedModelName");
+    const modelAccuracy = document.getElementById("modelAccuracy");
+    const modelAccuracyLine = document.getElementById("modelAccuracyLine");
+    const accuracyTrack = document.getElementById("accuracyTrack");
+
+    fetch("/api/model-status").then(response => {
+      if (!response.ok) throw new Error("Model status request failed.");
+      return response.json();
+    }).then(data => {
+      if (data.model) selectedModelName.textContent = data.model;
       if (data.metrics_stale) {
-        document.getElementById("modelAccuracy").textContent = "Re-evaluation needed";
-        document.getElementById("modelAccuracyLine").textContent = "Pending";
+        modelAccuracy.textContent = "Re-evaluation needed";
+        modelAccuracyLine.textContent = "Pending";
+        accuracyTrack.style.width = "0%";
         return;
       }
-      if (!data.available) return;
-      document.getElementById("selectedModelName").textContent = data.model;
-      document.getElementById("modelAccuracy").textContent = `${data.accuracy}% accuracy`;
-      document.getElementById("modelAccuracyLine").textContent = `${data.accuracy}%`;
+      if (!data.available) {
+        selectedModelName.textContent = "Model not evaluated";
+        modelAccuracy.textContent = "Metrics unavailable";
+        modelAccuracyLine.textContent = "Not evaluated";
+        accuracyTrack.style.width = "0%";
+        return;
+      }
+      modelAccuracy.textContent = `${data.accuracy}% accuracy`;
+      modelAccuracyLine.textContent = `${data.accuracy}%`;
       document.getElementById("precisionMetric").textContent = `${data.precision}%`;
       document.getElementById("recallMetric").textContent = `${data.recall}%`;
-      document.getElementById("accuracyTrack").style.width = `${data.accuracy}%`;
-    }).catch(() => {});
+      accuracyTrack.style.width = `${data.accuracy}%`;
+    }).catch(error => {
+      console.error("Could not load model status.", error);
+      selectedModelName.textContent = "Status unavailable";
+      modelAccuracy.textContent = "Check server";
+      modelAccuracyLine.textContent = "Unavailable";
+      accuracyTrack.style.width = "0%";
+    });
     fetch("/api/model-comparison").then(response => response.json()).then(rows => {
       document.getElementById("modelCount").textContent = rows.length;
     }).catch(() => {});

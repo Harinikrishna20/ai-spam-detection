@@ -35,6 +35,15 @@ the `0.0.0.0` command on public Wi-Fi or expose port 5000 to the internet.
 
 ## Build an APK
 
+Use JDK 17 for Gradle. In Android Studio, set **Settings > Build, Execution,
+Deployment > Build Tools > Gradle > Gradle JDK** to an installed JDK 17.
+
 Open the `android` folder in Android Studio, allow Gradle sync to finish, then
-select **Build > Build Bundle(s) / APK(s) > Build APK(s)**. The generated APK
-is under `android/app/build/outputs/apk/debug/`.
+select **Build > Build Bundle(s) / APK(s) > Build APK(s)**. Or, from this
+folder, run:
+
+```powershell
+.\gradlew.bat assembleDebug
+```
+
+The generated APK is under `app/build/outputs/apk/debug/app-debug.apk`.

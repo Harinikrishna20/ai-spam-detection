@@ -8,6 +8,7 @@ models/
 .pytest_cache/
 *.log
 .gradle/
+.kotlin/
 **/build/
 .idea/
 local.properties

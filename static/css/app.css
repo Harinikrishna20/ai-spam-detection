@@ -81,7 +81,7 @@ body {
 .threat-line { display:flex; justify-content:space-between; color:var(--muted); font-size:12px; }
 .threat-line strong { color:var(--coral); }
 .threat-track { height:5px; margin:10px 0 22px; border-radius:20px; background:#29372e; overflow:hidden; }
-.threat-track i { display:block; width:94%; height:100%; border-radius:20px; background:linear-gradient(90deg,var(--purple),var(--coral)); animation: loadWidth 1.4s cubic-bezier(.2,.7,.2,1) both; }
+.threat-track i { display:block; width:0; height:100%; border-radius:20px; background:linear-gradient(90deg,var(--purple),var(--coral)); transition:width 1.4s cubic-bezier(.2,.7,.2,1); }
 .signal-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
 .signal-grid span { display:flex; align-items:center; gap:6px; color:#b0c1b5; font-size:9px; border:1px solid var(--line); border-radius:8px; padding:9px 7px; }
 .signal-grid i { width:5px; height:5px; border-radius:50%; }.signal-red{background:var(--coral)}.signal-purple{background:var(--purple)}.signal-cyan{background:var(--cyan)}.signal-green{background:var(--green)}
