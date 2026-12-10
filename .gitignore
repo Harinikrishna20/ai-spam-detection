@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+dataset/raw/*
+dataset/processed/*
+models/
+*.db
+.pytest_cache/
+*.log
