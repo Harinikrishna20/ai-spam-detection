@@ -7,3 +7,8 @@ models/
 *.db
 .pytest_cache/
 *.log
+.gradle/
+**/build/
+.idea/
+local.properties
+*.iml
